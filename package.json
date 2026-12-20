@@ -1,0 +1,57 @@
+{
+  "name": "snow-globe-web",
+  "version": "1.0.0",
+  "description": "An exaggerated Christmas inside a snow globe: path traced photos, a live village seen through water and glass, and a gift that fits in a link",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test",
+    "test:ci": "ng test --watch=false --coverage",
+    "format": "prettier --write src studio/src",
+    "studio": "node studio/studio.mjs"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "packageManager": "npm@11.6.2",
+  "dependencies": {
+    "@angular/common": "^21.0.0",
+    "@angular/compiler": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/platform-browser": "^21.0.0",
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
+    "rxjs": "~7.8.0",
+    "three": "^0.187.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.0.4",
+    "@angular/cli": "^21.0.4",
+    "@angular/compiler-cli": "^21.0.0",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.187.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "esbuild": "^0.28.2",
+    "jsdom": "^27.1.0",
+    "oidn-webgpu": "^0.7.1",
+    "oidn-weights": "^2.3.0-1",
+    "prettier": "^3.6.0",
+    "three-gpu-pathtracer": "^0.0.31",
+    "three-mesh-bvh": "^0.10.1",
+    "typescript": "~5.9.2",
+    "vitest": "^4.1.12"
+  }
+}
