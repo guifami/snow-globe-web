@@ -1,0 +1,121 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: clamp(1rem, 4vh, 2rem);
+  width: min(45vw, 30rem);
+  margin-left: max(var(--edge), 6vw);
+  pointer-events: none;
+}
+
+header,
+.below {
+  animation: appear 1.6s 0.2s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+button {
+  pointer-events: auto;
+}
+
+.to {
+  margin: 0;
+  font: 400 clamp(3.25rem, min(7vw, 13vh), 6.5rem) / 1.05 var(--script);
+  color: var(--brass-light);
+  text-shadow: 0 2px 22px rgb(0 0 0 / 70%);
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin-top: 0.35em;
+  font-size: clamp(1.75rem, min(3.2vw, 6vh), 2.875rem);
+}
+
+.hint {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.plain {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ivory);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--brass), transparent 30%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+blockquote {
+  margin: 0;
+  font: 400 clamp(1.25rem, min(2.1vw, 4vh), 1.75rem) / 1.4 var(--display);
+  color: var(--ivory);
+  text-shadow: 0 1px 14px rgb(0 0 0 / 80%);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.from {
+  margin: 0.75rem 0 0;
+  font: 400 2.5rem/1.1 var(--script);
+  color: var(--brass-light);
+}
+
+.buttons {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 25rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.send {
+  flex: 1;
+}
+
+@media (orientation: portrait) {
+  :host {
+    align-content: space-between;
+    width: auto;
+    margin: 0;
+    padding: max(1.1rem, env(safe-area-inset-top)) var(--edge)
+      max(0.75rem, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .to {
+    font-size: clamp(2.75rem, min(14vw, 7vh), 6rem);
+  }
+
+  h1 {
+    margin-top: 0.1em;
+    font-size: clamp(1.25rem, min(5.6vw, 3vh), 2.25rem);
+  }
+
+  .below {
+    max-width: 34rem;
+    margin: 0 auto;
+  }
+
+  blockquote {
+    font-size: clamp(1.0625rem, min(4.6vw, 2.4vh), 1.625rem);
+  }
+
+  .from {
+    margin-top: 0.25rem;
+    font-size: 2rem;
+  }
+
+  .buttons {
+    margin: 0.75rem auto 0;
+  }
+}

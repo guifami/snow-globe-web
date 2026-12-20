@@ -1,0 +1,51 @@
+<dialog #dialog aria-labelledby="card-title" (click)="$event.target === dialog && close()">
+  <form method="dialog" (submit)="$event.preventDefault()">
+    <h2 id="card-title">
+      Para <span>{{ desk.gift().to.trim() || 'alguém especial' }}</span>
+    </h2>
+
+    <label for="message">Recado</label>
+    <textarea
+      id="message"
+      rows="4"
+      placeholder="Feliz Natal! Este ano exagerei um pouco na decoração."
+      [maxLength]="messageLimit"
+      [value]="desk.gift().message"
+      (input)="write('message', $event)"
+    ></textarea>
+    @if (left() < 40) {
+      <p class="left">{{ left() === 1 ? 'Falta 1 letra' : 'Faltam ' + left() + ' letras' }}</p>
+    }
+
+    <label for="from">De</label>
+    <input
+      id="from"
+      type="text"
+      autocomplete="given-name"
+      placeholder="Seu nome"
+      [maxLength]="nameLimit"
+      [value]="desk.gift().from"
+      (input)="write('from', $event)"
+    />
+
+    <div class="buttons">
+      @if (desk.shares) {
+        <button class="send" type="button" (click)="deliver(desk.share())">Compartilhar</button>
+      }
+      <button [class.send]="!desk.shares" type="button" (click)="deliver(desk.copy())">
+        Copiar link
+      </button>
+    </div>
+    <p class="news" role="status">{{ news() }}</p>
+    @if (stuck()) {
+      <input class="link" type="text" readonly aria-label="Link do globo" [value]="desk.link()" />
+    }
+    <p class="small">
+      O recado viaja dentro do próprio link e não fica guardado em lugar nenhum. Só lê quem tiver o
+      link.
+    </p>
+    <button class="close" type="button" aria-label="Fechar o cartão" (click)="close()">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" /></svg>
+    </button>
+  </form>
+</dialog>

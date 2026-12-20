@@ -1,0 +1,149 @@
+:host {
+  position: absolute;
+}
+
+dialog {
+  width: min(29rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  pointer-events: auto;
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / 65%);
+}
+
+dialog[open] {
+  animation: arrive 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+dialog::backdrop {
+  background: rgb(6 3 2 / 55%);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem) rotate(-1.4deg);
+  }
+}
+
+/* Good stationery: a thick line, a thin line, and air. */
+form {
+  position: relative;
+  margin: 0.75rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid var(--lacquer);
+  outline: 3px solid var(--lacquer);
+  outline-offset: 3px;
+}
+
+h2 {
+  padding-right: 2rem;
+  font-size: 1.75rem;
+}
+
+h2 span {
+  font: 400 1.5em/1 var(--script);
+  color: var(--lacquer);
+  overflow-wrap: anywhere;
+}
+
+label {
+  display: block;
+  margin-top: 1.125rem;
+  font-weight: 500;
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: 400 1.25rem/2rem var(--display);
+  color: var(--ink);
+}
+
+textarea {
+  display: block;
+  resize: none;
+  padding: 0 0.25rem;
+  background: repeating-linear-gradient(
+      transparent 0 calc(2rem - 1px),
+      #cbb994 calc(2rem - 1px) 2rem
+    )
+    local;
+}
+
+input {
+  padding: 0.125rem 0.25rem;
+  border-bottom: 1px solid #cbb994;
+}
+
+::placeholder {
+  color: #7c6a50;
+  opacity: 1;
+}
+
+textarea:focus,
+input:focus {
+  outline: 2px solid var(--lacquer);
+  outline-offset: 4px;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.buttons button {
+  flex: 1;
+}
+
+.buttons button:not(.send) {
+  border-color: var(--lacquer);
+  background: none;
+  color: var(--lacquer);
+}
+
+.left,
+.small,
+.news {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.news {
+  min-height: 1.45em;
+  font-weight: 500;
+  color: var(--lacquer);
+}
+
+.link {
+  margin-bottom: 0.5rem;
+  font: 400 0.9375rem/1.8 var(--body);
+}
+
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.close svg {
+  width: 1rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}

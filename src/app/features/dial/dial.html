@@ -1,0 +1,25 @@
+<div class="title">
+  <label for="dial">Exagero</label>
+  <output for="dial">{{ levels()[value()].name }}</output>
+</div>
+<div class="string">
+  <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M0 4 Q20 12 40 9 Q80 30 120 9 Q160 30 200 9 Q240 30 280 9 Q320 30 360 9 Q380 12 400 4"
+    />
+  </svg>
+  @for (level of levels(); track level.name; let i = $index) {
+    <i [style.--i]="i" [class.on]="i <= value()" aria-hidden="true"></i>
+  }
+  <input
+    id="dial"
+    type="range"
+    min="0"
+    step="1"
+    [max]="levels().length - 1"
+    [value]="value()"
+    [attr.aria-valuetext]="levels()[value()].name"
+    (input)="slide($event)"
+  />
+</div>
+<p aria-live="polite">{{ levels()[value()].remark }}</p>

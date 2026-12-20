@@ -1,0 +1,75 @@
+:host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+picture {
+  position: absolute;
+  inset: -2rem;
+  filter: blur(14px) brightness(0.6);
+}
+
+picture.sharp {
+  inset: 0;
+  filter: none;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+
+canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 1.4s ease;
+}
+
+canvas.ready {
+  opacity: 1;
+}
+
+canvas:active {
+  cursor: grabbing;
+}
+
+canvas.frozen {
+  cursor: crosshair;
+}
+
+canvas:focus-visible {
+  outline-offset: -6px;
+}
+
+p {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--edge);
+  max-width: 26rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ivory);
+}
+
+@media (orientation: portrait) {
+  img {
+    object-position: 50% 30%;
+  }
+
+  p {
+    top: 46%;
+    right: var(--edge);
+    bottom: auto;
+    left: var(--edge);
+    text-align: center;
+    text-wrap: balance;
+  }
+}

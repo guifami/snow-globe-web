@@ -1,0 +1,29 @@
+@if (desk.step() === 'arrival') {
+  <header>
+    <p class="to">{{ desk.gift().to || 'Oi' }}</p>
+    <h1>{{ desk.gift().from || 'Alguém' }} mandou um Natal para você.</h1>
+  </header>
+  <div class="below">
+    <p class="hint">O vidro chegou congelado. Passe o dedo nele para abrir.</p>
+    <button type="button" class="plain" (click)="desk.open()">Abrir sem passar o dedo</button>
+  </div>
+} @else {
+  <header>
+    <p class="to">{{ desk.gift().to || 'Feliz Natal' }}</p>
+  </header>
+  <div class="below">
+    @if (desk.gift().message) {
+      <blockquote>{{ desk.gift().message }}</blockquote>
+    }
+    @if (desk.gift().from) {
+      <p class="from">{{ desk.gift().from }}</p>
+    }
+    <div class="buttons">
+      <button class="send" type="button" (click)="desk.startOver()">Fazer um para alguém</button>
+      <button type="button" (click)="desk.shake()">Agitar</button>
+    </div>
+    <button type="button" class="plain" [attr.aria-pressed]="desk.playing()" (click)="desk.wind()">
+      {{ desk.playing() ? 'Parar a música' : 'Dar corda na música' }}
+    </button>
+  </div>
+}

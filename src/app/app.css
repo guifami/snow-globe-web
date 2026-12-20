@@ -1,0 +1,61 @@
+:host {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Where the words are, the room gets a little darker. */
+main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgb(9 4 3 / 80%), rgb(9 4 3 / 52%) 32%, transparent 56%);
+  pointer-events: none;
+}
+
+app-workshop,
+app-arrival {
+  z-index: 2;
+}
+
+a {
+  position: absolute;
+  top: calc(var(--edge) - 0.75rem);
+  right: var(--edge);
+  z-index: 3;
+  padding: 0.75rem 0;
+  color: var(--ivory);
+  font-size: 0.9375rem;
+  text-decoration-color: color-mix(in srgb, var(--brass), transparent 30%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 80%);
+}
+
+@media (orientation: portrait) {
+  main::before {
+    background: linear-gradient(
+      rgb(9 4 3 / 74%),
+      rgb(9 4 3 / 30%) 14%,
+      transparent 22% 62%,
+      rgb(9 4 3 / 62%) 74%,
+      rgb(9 4 3 / 82%)
+    );
+  }
+
+  a {
+    display: none;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 600px) {
+  main::before {
+    background: linear-gradient(
+      rgb(9 4 3 / 74%),
+      rgb(9 4 3 / 30%) 14%,
+      transparent 22% 78%,
+      rgb(9 4 3 / 70%) 88%
+    );
+  }
+}

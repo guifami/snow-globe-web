@@ -1,0 +1,53 @@
+<header>
+  <h1 id="title">Um Natal exagerado para</h1>
+  <input
+    class="name"
+    type="text"
+    aria-labelledby="title"
+    placeholder="quem você ama"
+    autocomplete="off"
+    spellcheck="false"
+    enterkeyhint="done"
+    [maxLength]="limit"
+    [value]="desk.gift().to"
+    (input)="rename($event)"
+    (keydown.enter)="desk.shake()"
+  />
+  <p>
+    Escreva um nome: ele é gravado na placa, e a neve escreve também. Arraste o globo para girar a
+    vila.
+  </p>
+</header>
+
+<div class="controls">
+  <app-dial
+    [levels]="desk.levels"
+    [value]="desk.gift().level"
+    (valueChange)="desk.change({ level: $event })"
+  />
+
+  <div class="buttons">
+    <button class="send" type="button" (click)="card.open()">
+      Mandar para {{ desk.gift().to.trim() || 'alguém' }}
+    </button>
+    <button type="button" (click)="desk.shake()">Agitar</button>
+  </div>
+
+  <div class="extras">
+    <button type="button" [attr.aria-pressed]="desk.playing()" (click)="desk.wind()">
+      {{ desk.playing() ? 'Parar a música' : 'Dar corda na música' }}
+    </button>
+    @if (desk.playing()) {
+      <button type="button" (click)="desk.nextTune()">
+        <span class="sr-only">Trocar a música. Tocando agora:</span> {{ desk.tune().title }}
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l6 5-6 5z" /></svg>
+      </button>
+    } @else {
+      <button type="button" [disabled]="!desk.scene()" (click)="desk.photograph()">
+        Salvar foto
+      </button>
+    }
+  </div>
+</div>
+
+<app-send-card #card />

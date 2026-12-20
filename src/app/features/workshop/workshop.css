@@ -1,0 +1,176 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(1rem, 4.4vh, 2.75rem);
+  width: min(45vw, 30rem);
+  margin-left: max(var(--edge), 6vw);
+  pointer-events: none;
+}
+
+header,
+.controls {
+  pointer-events: auto;
+}
+
+h1 {
+  font-size: clamp(1.75rem, min(3.5vw, 6.4vh), 3.25rem);
+}
+
+.name {
+  width: 100%;
+  margin: 0.1em 0 0;
+  padding: 0.16em 0.1em 0.02em;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--brass), transparent 35%);
+  border-radius: 0;
+  background: none;
+  font: 400 clamp(3rem, min(6vw, 11vh), 5.75rem) / 1.05 var(--script);
+  color: var(--brass-light);
+  text-shadow: 0 2px 22px rgb(0 0 0 / 70%);
+}
+
+.name::placeholder {
+  color: color-mix(in srgb, var(--brass-light), transparent 42%);
+}
+
+.name:focus {
+  outline: 0;
+  border-bottom-color: var(--brass-light);
+  box-shadow: 0 1px 0 var(--brass-light);
+}
+
+header p {
+  margin: 0.9rem 0 0;
+  color: var(--ivory-low);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.75rem, 2.4vh, 1.375rem);
+  max-width: 25rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.send {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.extras {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.extras button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  color: var(--ivory);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--brass), transparent 30%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.extras svg {
+  width: 0.6rem;
+  fill: var(--brass);
+}
+
+/* Upright screens: the name above the globe, and the switches on the table. */
+@media (orientation: portrait) {
+  :host {
+    align-content: space-between;
+    justify-items: center;
+    gap: 0;
+    width: auto;
+    margin: 0;
+    padding: max(1.1rem, env(safe-area-inset-top)) var(--edge)
+      max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  header {
+    width: 100%;
+    max-width: 34rem;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(1.25rem, min(6vw, 3.2vh), 2.5rem);
+  }
+
+  .name {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(2.5rem, min(13.5vw, 6.6vh), 5.5rem);
+  }
+
+  header p {
+    display: none;
+  }
+
+  .controls {
+    gap: 0.55rem;
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  .send {
+    padding: 0 0.75rem;
+  }
+
+  .extras {
+    justify-content: space-between;
+  }
+}
+
+/* A tablet is wide enough to leave the plate free: the switches go side by side. */
+@media (orientation: portrait) and (min-width: 600px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    max-width: 46rem;
+  }
+
+  app-dial {
+    grid-row: span 2;
+  }
+}
+
+/* A small phone. */
+@media (orientation: portrait) and (max-width: 374px) {
+  button {
+    padding: 0 1rem;
+  }
+}
+
+/* A phone lying down. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :host {
+    gap: 0.4rem;
+    width: min(46vw, 24rem);
+  }
+
+  header p {
+    display: none;
+  }
+
+  .controls {
+    gap: 0.35rem;
+  }
+}
